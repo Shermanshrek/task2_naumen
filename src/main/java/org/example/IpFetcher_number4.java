@@ -19,7 +19,7 @@ public class IpFetcher_number4 {
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(IP_URL))
-                .header("User-Agent", "JavaApp/1.0") // ← рекомендуется добавить
+                .header("User-Agent", "JavaApp/1.0")
                 .GET()
                 .build();
 

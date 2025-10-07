@@ -19,10 +19,16 @@ public class IpFetcher_number4 {
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(IP_URL))
+                .header("User-Agent", "JavaApp/1.0") // ← рекомендуется добавить
                 .GET()
                 .build();
 
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+        if (response.statusCode() != 200) {
+            throw new RuntimeException("HTTP error: " + response.statusCode() + ", body: " + response.body());
+        }
+
 
         JsonNode root = objectMapper.readTree(response.body());
         return root.get("origin").asText();

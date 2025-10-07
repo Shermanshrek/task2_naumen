@@ -1,0 +1,10 @@
+.idea/
+*.iml
+
+# Build outputs
+out/
+target/
+build/
+
+# Logs
+*.log
